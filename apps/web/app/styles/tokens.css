@@ -1,0 +1,112 @@
+/* NEXORA design tokens — Editorial Paper.
+   Values are space-separated RGB channels so Tailwind opacity modifiers work.
+   Planes, light to dark: rail (structure) → canvas (page) → surface (raised). */
+
+:root {
+  color-scheme: light;
+
+  /* Planes */
+  --c-canvas: 246 244 239;
+  --c-surface: 253 252 249;
+  --c-elevated: 241 238 231;
+  --c-sunken: 236 232 224;
+  --c-rail: 240 237 230;
+
+  /* Ink — three roles, one neutral ramp */
+  --c-text: 24 24 22;
+  --c-muted: 92 90 84;
+  --c-faint: 108 105 96;
+
+  /* Lines — ink at 8% and 14% */
+  --c-border: 228 224 214;
+  --c-border-strong: 205 200 189;
+
+  /* Brand — a deep navy seal, used sparingly: focus, links, selection, unread */
+  --c-accent: 36 63 110;
+  --c-accent-hover: 29 51 90;
+  --c-accent-press: 23 41 73;
+  --c-accent-ink: 255 255 255;
+  --c-accent-soft: 233 238 248;
+
+  /* Own messages: a sealed navy, quieter than the accent */
+  --c-bubble: 36 63 110;
+  --c-bubble-ink: 255 255 255;
+
+  /* Feedback */
+  --c-danger: 163 38 48;
+  --c-success: 24 110 74;
+  --c-warn: 150 96 10;
+
+  /* Elevation — neutral only, never a coloured glow */
+  --c-shadow: 26 22 14;
+  --c-scrim: 22 20 16;
+  --shadow-well: inset 0 1px 2px rgb(26 22 14 / 0.05);
+  --shadow-control: 0 1px 2px rgb(26 22 14 / 0.06);
+  --shadow-btn: 0 1px 0 rgb(255 255 255 / 0.14) inset, 0 1px 2px rgb(26 22 14 / 0.16);
+  --shadow-btn-hover: 0 1px 0 rgb(255 255 255 / 0.16) inset, 0 2px 6px rgb(26 22 14 / 0.2);
+  --shadow-card: 0 1px 2px rgb(26 22 14 / 0.05);
+  --shadow-float: 0 2px 6px rgb(26 22 14 / 0.07), 0 10px 24px -16px rgb(26 22 14 / 0.2);
+  --shadow-pop: 0 4px 10px -2px rgb(26 22 14 / 0.1), 0 24px 48px -20px rgb(26 22 14 / 0.24);
+  --shadow-raised: inset 0 1px 0 rgb(255 255 255 / 0.7);
+
+  /* Shell geometry */
+  --rail-width: 76px;
+  --inbox-width: 320px;
+  --details-width: 320px;
+
+  /* Signature monogram plate */
+  --brand-plate: 24 24 22;
+  --brand-mark: 250 249 246;
+}
+
+.dark {
+  color-scheme: dark;
+
+  /* Planes */
+  --c-canvas: 20 21 24;
+  --c-surface: 27 29 33;
+  --c-elevated: 35 38 43;
+  --c-sunken: 16 17 19;
+  --c-rail: 12 13 15;
+
+  /* Ink */
+  --c-text: 236 235 231;
+  --c-muted: 158 160 164;
+  --c-faint: 125 127 131;
+
+  /* Lines */
+  --c-border: 42 45 50;
+  --c-border-strong: 59 63 69;
+
+  /* Brand */
+  --c-accent: 155 180 230;
+  --c-accent-hover: 178 199 242;
+  --c-accent-press: 133 160 214;
+  --c-accent-ink: 12 18 32;
+  --c-accent-soft: 33 41 57;
+
+  /* Own messages: the navy holds, dimmed so it sits under the page ink */
+  --c-bubble: 45 61 91;
+  --c-bubble-ink: 231 236 247;
+
+  /* Feedback */
+  --c-danger: 240 146 156;
+  --c-success: 110 205 162;
+  --c-warn: 226 178 100;
+
+  /* Elevation — dark surfaces read through steps and hairlines, not light bleed */
+  --c-shadow: 0 0 0;
+  --c-scrim: 0 0 0;
+  --shadow-well: inset 0 1px 2px rgb(0 0 0 / 0.4);
+  --shadow-control: 0 1px 0 rgb(255 255 255 / 0.03) inset, 0 1px 2px rgb(0 0 0 / 0.35);
+  --shadow-btn: 0 1px 0 rgb(255 255 255 / 0.12) inset, 0 1px 2px rgb(0 0 0 / 0.4);
+  --shadow-btn-hover: 0 1px 0 rgb(255 255 255 / 0.16) inset, 0 2px 6px rgb(0 0 0 / 0.45);
+  --shadow-card: 0 1px 0 rgb(255 255 255 / 0.03) inset;
+  --shadow-float: 0 2px 8px rgb(0 0 0 / 0.45);
+  --shadow-pop: 0 8px 20px rgb(0 0 0 / 0.5), 0 32px 64px -24px rgb(0 0 0 / 0.65);
+  --shadow-raised: inset 0 1px 0 rgb(255 255 255 / 0.04);
+
+  /* On a dark desk the plate inverts so the mark still reads */
+  --brand-plate: 236 235 231;
+  --brand-mark: 20 21 24;
+}

@@ -1,0 +1,117 @@
+import type { Config } from "tailwindcss";
+
+export default {
+  darkMode: "class",
+  content: ["./app/**/*.{ts,tsx}"],
+  theme: {
+    extend: {
+      colors: {
+        canvas: "rgb(var(--c-canvas) / <alpha-value>)",
+        surface: "rgb(var(--c-surface) / <alpha-value>)",
+        elevated: "rgb(var(--c-elevated) / <alpha-value>)",
+        sunken: "rgb(var(--c-sunken) / <alpha-value>)",
+        rail: "rgb(var(--c-rail) / <alpha-value>)",
+        ink: "rgb(var(--c-text) / <alpha-value>)",
+        muted: "rgb(var(--c-muted) / <alpha-value>)",
+        faint: "rgb(var(--c-faint) / <alpha-value>)",
+        line: "rgb(var(--c-border) / <alpha-value>)",
+        "line-strong": "rgb(var(--c-border-strong) / <alpha-value>)",
+        accent: "rgb(var(--c-accent) / <alpha-value>)",
+        "accent-hover": "rgb(var(--c-accent-hover) / <alpha-value>)",
+        "accent-press": "rgb(var(--c-accent-press) / <alpha-value>)",
+        "accent-ink": "rgb(var(--c-accent-ink) / <alpha-value>)",
+        "accent-soft": "rgb(var(--c-accent-soft) / <alpha-value>)",
+        bubble: "rgb(var(--c-bubble) / <alpha-value>)",
+        "bubble-ink": "rgb(var(--c-bubble-ink) / <alpha-value>)",
+        scrim: "rgb(var(--c-scrim) / <alpha-value>)",
+        "brand-plate": "rgb(var(--brand-plate) / <alpha-value>)",
+        "brand-mark": "rgb(var(--brand-mark) / <alpha-value>)",
+        danger: "rgb(var(--c-danger) / <alpha-value>)",
+        success: "rgb(var(--c-success) / <alpha-value>)",
+        warn: "rgb(var(--c-warn) / <alpha-value>)",
+      },
+      fontFamily: {
+        display: ["Manrope", "ui-sans-serif", "system-ui", "sans-serif"],
+        body: ["Inter", "ui-sans-serif", "system-ui", "sans-serif"],
+      },
+      fontSize: {
+        meta: ["12px", { lineHeight: "16px" }],
+        caption: ["12.5px", { lineHeight: "18px" }],
+        body: ["14px", { lineHeight: "21px" }],
+        lead: ["15px", { lineHeight: "23px" }],
+        title: ["20px", { lineHeight: "26px" }],
+        display: ["26px", { lineHeight: "32px" }],
+      },
+      borderRadius: {
+        xs: "4px",
+        sm: "6px",
+        DEFAULT: "8px",
+        md: "10px",
+        lg: "12px",
+        xl: "16px",
+        "2xl": "20px",
+        "3xl": "24px",
+      },
+      boxShadow: {
+        well: "var(--shadow-well)",
+        control: "var(--shadow-control)",
+        btn: "var(--shadow-btn)",
+        "btn-hover": "var(--shadow-btn-hover)",
+        card: "var(--shadow-card)",
+        float: "var(--shadow-float)",
+        pop: "var(--shadow-pop)",
+        raised: "var(--shadow-raised)",
+      },
+      spacing: {
+        18: "4.5rem",
+        22: "5.5rem",
+      },
+      maxWidth: {
+        page: "60rem",
+        prose: "68ch",
+      },
+      transitionTimingFunction: {
+        editorial: "cubic-bezier(0.22, 1, 0.36, 1)",
+        enter: "cubic-bezier(0.16, 1, 0.3, 1)",
+        exit: "cubic-bezier(0.4, 0, 0.6, 1)",
+      },
+      transitionDuration: {
+        140: "140ms",
+        180: "180ms",
+        240: "240ms",
+        320: "320ms",
+      },
+      keyframes: {
+        "rise-in": {
+          "0%": { opacity: "0", transform: "translateY(6px)" },
+          "100%": { opacity: "1", transform: "translateY(0)" },
+        },
+        "fade-in": {
+          "0%": { opacity: "0" },
+          "100%": { opacity: "1" },
+        },
+        "pulse-dot": {
+          "0%, 60%, 100%": { opacity: "0.25", transform: "translateY(0)" },
+          "30%": { opacity: "1", transform: "translateY(-2px)" },
+        },
+        settle: {
+          "0%": { opacity: "0", transform: "translateY(5px) scale(0.995)" },
+          "60%": { opacity: "1" },
+          "100%": { opacity: "1", transform: "translateY(0) scale(1)" },
+        },
+        "shear-in": {
+          "0%": { opacity: "0", transform: "translateX(-4px)" },
+          "100%": { opacity: "1", transform: "translateX(0)" },
+        },
+      },
+      animation: {
+        "rise-in": "rise-in 180ms cubic-bezier(0.22, 1, 0.36, 1) both",
+        "fade-in": "fade-in 140ms cubic-bezier(0.22, 1, 0.36, 1) both",
+        "pulse-dot": "pulse-dot 1200ms ease-in-out infinite",
+        settle: "settle 240ms cubic-bezier(0.16, 1, 0.3, 1) both",
+        "shear-in": "shear-in 160ms cubic-bezier(0.22, 1, 0.36, 1) both",
+      },
+    },
+  },
+  plugins: [],
+} satisfies Config;

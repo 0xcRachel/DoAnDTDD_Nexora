@@ -1,0 +1,57 @@
+# Dependencies
+node_modules/
+vendor/
+.pnp
+.pnp.js
+
+# Build output
+build/
+dist/
+apps/api/public/build/
+apps/api/public/hot
+*.tsbuildinfo
+
+# Secrets / local config
+.env
+.env.*
+!.env.example
+apps/api/.env
+apps/web/.env
+*.pem
+*.key
+
+# Runtime & logs
+logs/
+*.log
+apps/api/storage/logs/
+apps/api/storage/framework/cache/
+apps/api/storage/framework/sessions/
+apps/api/storage/framework/views/
+apps/api/storage/framework/testing/
+logs/runtime.json*
+*.tmp
+
+# Laravel / PHP
+.phpunit.result.cache
+.phpunit.cache/
+apps/api/bootstrap/cache/*.php
+apps/api/public/storage
+apps/api/public/uploads/
+final_probe.json
+
+# Node / JS
+npm-debug.log*
+yarn-error.log*
+.eslintcache
+coverage/
+
+# Editors & OS
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp
+
+# Backups
+*.bak
