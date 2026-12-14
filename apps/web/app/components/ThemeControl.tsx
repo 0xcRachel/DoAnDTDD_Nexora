@@ -1,8 +1,12 @@
 import { Monitor, Moon, Sun } from "lucide-react";
 
+import { useSession } from "~/components/Providers";
 import { IconButton } from "~/components/Button";
 import { Menu } from "~/components/Menu";
+import { messageOf } from "~/lib/api.error";
+import { useUpdateSettings } from "~/lib/hooks";
 import { useThemeStore } from "~/lib/theme";
+import { toast } from "~/lib/toast";
 import { cn } from "~/lib/utils";
 import type { Theme } from "~/lib/types";
 
@@ -24,8 +28,31 @@ function currentTheme(theme: Theme) {
 export function ThemeMenu({ className }: { className?: string }) {
   const theme = useThemeStore((state) => state.theme);
   const setTheme = useThemeStore((state) => state.setTheme);
+  const session = useSession();
+  const settings = useUpdateSettings();
   const active = currentTheme(theme);
   const Icon = active.icon;
+
+  // The account preference outlives the browser, so a switch from the rail has
+  // to be written back to settings too — otherwise the next load snaps back to
+  // whatever the server still holds.
+  function choose(next: Theme) {
+    if (next === theme) return;
+    const before = theme;
+    setTheme(next);
+    settings.mutate(
+      { theme: next },
+      {
+        onSuccess: ({ settings: updated }) => {
+          if (session.user) session.setUser({ ...session.user, settings: updated });
+        },
+        onError: (error) => {
+          setTheme(before, false);
+          toast.error(messageOf(error));
+        },
+      },
+    );
+  }
 
   return (
     <Menu
@@ -46,7 +73,7 @@ export function ThemeMenu({ className }: { className?: string }) {
         label: option.label,
         icon: <option.icon />,
         checked: option.id === theme,
-        onSelect: () => setTheme(option.id),
+        onSelect: () => choose(option.id),
       }))}
     />
   );

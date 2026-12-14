@@ -21,6 +21,16 @@ function Get-ProcessRecord {
     @{ Id = $Process.Id; Started = $Process.StartTime.ToUniversalTime().Ticks.ToString() }
 }
 
+function Stop-NexoraTree {
+    # taskkill writes "process not found" to stderr on an already-dead pid, and
+    # with $ErrorActionPreference = 'Stop' PowerShell turns that noise into a
+    # terminating error. Run it through cmd so the message goes to nul and only
+    # the exit code survives.
+    param([int]$Id)
+    if (-not $Id -or $Id -eq $PID) { return }
+    & cmd.exe /c "taskkill /PID $Id /T /F >nul 2>&1" | Out-Null
+}
+
 function Find-RecordedProcess {
     param($Record)
     if (-not $Record) { return }
@@ -59,7 +69,7 @@ function Stop-NexoraPortOwner {
         Where-Object { $_.LocalPort -in $RuntimePorts } |
         Select-Object -ExpandProperty OwningProcess -Unique)
     foreach ($owner in $owners) {
-        if ($owner -and $owner -ne $PID) { taskkill.exe /PID $owner /T /F 2>$null | Out-Null }
+        Stop-NexoraTree $owner
     }
     return $owners.Count
 }
@@ -69,7 +79,7 @@ function Clear-NexoraRuntime {
     if (-not $State) { return }
     foreach ($service in $State.Services) {
         if (Find-RecordedProcess $service) {
-            taskkill.exe /PID $service.Id /T /F 2>$null | Out-Null
+            Stop-NexoraTree $service.Id
         }
     }
     $current = Read-NexoraState

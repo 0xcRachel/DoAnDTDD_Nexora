@@ -16,6 +16,7 @@ $lockPath = Join-Path $RuntimeLogs 'runtime.lock'
 # Check for a live stack before touching the lock, so a second `start.bat` just
 # reports the running URL instead of failing on a lock it can never acquire.
 $existing = Read-NexoraState
+$reclaimed = $false
 if ($existing) {
     $live = Find-RecordedProcess $existing.Parent
     if ($live) {
@@ -23,7 +24,9 @@ if ($existing) {
         Write-Host 'Dung stop.bat de tat truoc khi khoi dong lai.'
         exit 0
     }
+    Write-Host 'Lan chay truoc da dung dot ngot. Dang don dep...'
     Clear-NexoraRuntime $existing
+    $reclaimed = $true
 }
 
 try {
@@ -60,7 +63,14 @@ function Start-NexoraService {
 }
 
 try {
-    Wait-NexoraPortsFree -Seconds 0
+    try { Wait-NexoraPortsFree -Seconds 0 }
+    catch {
+        # A crashed run can leave an orphan holding a port while runtime.json is
+        # gone. Only reclaim when this launcher knows the ports were ours.
+        if (-not $reclaimed) { throw }
+        Stop-NexoraPortOwner | Out-Null
+        Wait-NexoraPortsFree -Seconds 5
+    }
     $state = @{ Run = [guid]::NewGuid().ToString(); Parent = Get-ProcessRecord (Get-Process -Id $PID); Services = @() }
     Write-NexoraState
     $watchdogPath = Join-Path $PSScriptRoot 'watchdog.ps1'
@@ -84,7 +94,14 @@ try {
         Start-Sleep -Milliseconds 250
     }
 } catch {
-    [Console]::Error.WriteLine($_.Exception.Message)
+    $message = $_.Exception.Message
+    if ($message -like 'Ports occupied*') {
+        [Console]::Error.WriteLine('Cong 8000/8080/5173 dang bi tien trinh khac chiem.')
+        [Console]::Error.WriteLine($message)
+        [Console]::Error.WriteLine('Dong tien trinh do, hoac chay stop.bat, roi mo lai start.bat.')
+    } else {
+        [Console]::Error.WriteLine($message)
+    }
     $failed = $true
 } finally {
     try {

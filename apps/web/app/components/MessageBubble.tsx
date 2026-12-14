@@ -10,7 +10,7 @@ import {
   ShieldAlert,
   Trash2,
 } from "lucide-react";
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 import { Avatar } from "~/components/Avatar";
 import { EmojiPicker } from "~/components/EmojiPicker";
@@ -24,6 +24,14 @@ import { clockTime, cn, fileSize } from "~/lib/utils";
 
 function AttachmentList({ attachments, mine }: { attachments: Attachment[]; mine: boolean }) {
   const [viewer, setViewer] = useState<number | null>(null);
+  // The thumbnail that opened the viewer: the dialog is controlled without a
+  // Radix trigger, so it has nothing of its own to hand focus back to.
+  const opener = useRef<HTMLButtonElement | null>(null);
+
+  function openViewer(position: number, trigger: HTMLButtonElement) {
+    opener.current = trigger;
+    setViewer(position);
+  }
 
   if (attachments.length === 0) return null;
 
@@ -36,7 +44,7 @@ function AttachmentList({ attachments, mine }: { attachments: Attachment[]; mine
         images.length === 1 ? (
           <button
             type="button"
-            onClick={() => setViewer(0)}
+            onClick={(event) => openViewer(0, event.currentTarget)}
             aria-label={`Xem ảnh ${images[0].original_name}`}
             className="group/image block w-fit max-w-full cursor-zoom-in overflow-hidden rounded-md border border-line bg-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40"
           >
@@ -53,7 +61,7 @@ function AttachmentList({ attachments, mine }: { attachments: Attachment[]; mine
               <button
                 key={image.id}
                 type="button"
-                onClick={() => setViewer(position)}
+                onClick={(event) => openViewer(position, event.currentTarget)}
                 aria-label={`Xem ảnh ${image.original_name}`}
                 className="relative block cursor-zoom-in overflow-hidden rounded-md border border-line bg-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40"
               >
@@ -109,6 +117,7 @@ function AttachmentList({ attachments, mine }: { attachments: Attachment[]; mine
         index={viewer}
         onIndexChange={setViewer}
         onClose={() => setViewer(null)}
+        returnFocusTo={opener}
       />
     </div>
   );

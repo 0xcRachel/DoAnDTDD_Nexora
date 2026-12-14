@@ -7,7 +7,7 @@ if ($Stop) {
     if ($state) {
         $parent = Find-RecordedProcess $state.Parent
         if ($parent) {
-            Stop-Process -Id $parent.Id -Force
+            Stop-Process -Id $parent.Id -Force -ErrorAction SilentlyContinue
             $parent.WaitForExit(5000) | Out-Null
         }
         $latest = Read-NexoraState

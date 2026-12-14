@@ -1,6 +1,6 @@
 import * as RadixDialog from "@radix-ui/react-dialog";
 import { ChevronLeft, ChevronRight, Download, ExternalLink, X } from "lucide-react";
-import { useCallback, useEffect, useState } from "react";
+import { type RefObject, useCallback, useEffect, useState } from "react";
 
 import type { Attachment } from "~/lib/types";
 import { cn } from "~/lib/utils";
@@ -16,11 +16,14 @@ export function ImageLightbox({
   index,
   onIndexChange,
   onClose,
+  returnFocusTo,
 }: {
   images: Attachment[];
   index: number | null;
   onIndexChange: (index: number) => void;
   onClose: () => void;
+  /** Thumbnail that opened the viewer; focus goes back there once it closes. */
+  returnFocusTo?: RefObject<HTMLElement | null>;
 }) {
   const [loaded, setLoaded] = useState(false);
   const open = index !== null;
@@ -56,6 +59,14 @@ export function ImageLightbox({
         <RadixDialog.Overlay className="fixed inset-0 z-[70] bg-[hsl(220_10%_6%/0.94)] backdrop-blur-[6px] data-[state=open]:animate-fade-in" />
         <RadixDialog.Content
           aria-describedby={undefined}
+          onCloseAutoFocus={(event) => {
+            const target = returnFocusTo?.current;
+            // Nothing focused it on open (a plain click can skip focus), so let
+            // Radix fall back to its own handling instead of stealing focus.
+            if (!target || !document.contains(target)) return;
+            event.preventDefault();
+            target.focus();
+          }}
           onKeyDown={(event) => {
             if (event.key === "ArrowRight") {
               event.preventDefault();
