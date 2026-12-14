@@ -96,14 +96,18 @@ export function AuthForm({ mode }: { mode: keyof typeof titles }) {
         {fields.map((name) => {
           const issue = fieldError(error, name);
           const shared = { id: name, name, required: true, invalid: Boolean(issue) };
-          return <Field key={name} label={labels[name]} htmlFor={name} error={issue}>
+          return <Field key={name} label={labels[name]} htmlFor={name} error={issue}
+            hint={name === "username" ? "3–32 ký tự. Dùng chữ cái không dấu, số, dấu chấm hoặc dấu gạch dưới. Ví dụ: hoang.anh" : undefined}>
             {name.startsWith("password") ? <PasswordInput {...shared} minLength={mode === "login" ? undefined : 8}
               autoComplete={mode === "login" ? "current-password" : "new-password"} /> :
               <Input {...shared} type={name === "email" ? "email" : "text"}
-                defaultValue={name === "email" ? params.get("email") ?? "" : undefined} autoComplete={name} />}
+                defaultValue={name === "email" ? params.get("email") ?? "" : undefined} autoComplete={name}
+                autoCapitalize={name === "username" ? "none" : undefined}
+                spellCheck={name === "username" ? false : undefined} />}
           </Field>;
         })}
-        {error != null && <p role="alert" className="text-caption font-medium text-danger">{messageOf(error)}</p>}
+        {error != null && !fields.some((name) => fieldError(error, name)) &&
+          <p role="alert" className="text-caption font-medium text-danger">{messageOf(error)}</p>}
         {notice && <p role="status" className="text-caption font-medium text-success">{notice}</p>}
         {(!verify || (currentUser && !verified)) && <Button type="submit" loading={busy} disabled={!ready || (reset && !params.get("token"))}>
           {verify ? "Gửi lại email" : titles[mode]}

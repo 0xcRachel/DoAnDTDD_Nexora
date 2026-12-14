@@ -21,11 +21,27 @@ class AuthController extends Controller
 {
     public function register(Request $request)
     {
+        $username = $request->input('username');
+        if (is_string($username)) {
+            $request->merge(['username' => strtolower(trim($username))]);
+        }
+
         $data = $request->validate([
             'username' => ['required', 'string', 'min:3', 'max:32', 'regex:/^[a-z0-9_.]+$/', 'unique:users,username'],
             'email' => ['required', 'string', 'email', 'max:190', 'unique:users,email'],
             'display_name' => ['required', 'string', 'min:2', 'max:60'],
             'password' => ['required', 'string', 'min:8', 'max:72', 'confirmed'],
+        ], [
+            'username.regex' => 'Tên người dùng chỉ được chứa chữ cái không dấu, số, dấu chấm và dấu gạch dưới.',
+            'username.min' => 'Tên người dùng phải có ít nhất 3 ký tự.',
+            'username.max' => 'Tên người dùng được dài tối đa 32 ký tự.',
+            'username.unique' => 'Tên người dùng này đã được sử dụng.',
+            'email.unique' => 'Email này đã được sử dụng.',
+            'display_name.min' => 'Tên hiển thị phải có ít nhất 2 ký tự.',
+            'display_name.max' => 'Tên hiển thị được dài tối đa 60 ký tự.',
+            'password.min' => 'Mật khẩu phải có ít nhất 8 ký tự.',
+            'password.max' => 'Mật khẩu được dài tối đa 72 ký tự.',
+            'password.confirmed' => 'Mật khẩu nhập lại không khớp.',
         ]);
 
         $user = DB::transaction(function () use ($data) {

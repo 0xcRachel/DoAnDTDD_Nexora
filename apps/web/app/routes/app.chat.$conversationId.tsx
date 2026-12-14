@@ -306,7 +306,9 @@ function Chat({ seed }: { seed: ReturnType<typeof useLoaderData<typeof loader>> 
       {drawer && detailPanel(() => setDrawer(false))}
     </Drawer>
     <ConfirmDialog open={Boolean(deleting)} onOpenChange={(open) => { if (!open) setDeleting(null); }}
-      title="Xóa tin nhắn?" danger confirmLabel="Xóa" onConfirm={async () => {
+      title="Xóa tin nhắn?"
+      description="Tin nhắn sẽ bị xóa khỏi cuộc trò chuyện."
+      danger confirmLabel="Xóa tin nhắn" onConfirm={async () => {
         if (!deleting) return;
         try {
           await remove.mutateAsync(deleting.id);

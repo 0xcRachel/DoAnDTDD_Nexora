@@ -9,7 +9,7 @@ export interface ModalProps {
   onOpenChange: (open: boolean) => void;
   title: string;
   description?: string;
-  children: ReactNode;
+  children?: ReactNode;
   footer?: ReactNode;
   className?: string;
 }
@@ -32,7 +32,7 @@ export function Modal({ open, onOpenChange, title, description, children, footer
             className,
           )}
         >
-          <div className="flex items-start justify-between gap-4 border-b border-line px-5 py-4">
+          <div className={cn("flex items-start justify-between gap-4 px-5 py-4", children != null && "border-b border-line")}>
             <div className="min-w-0">
               <RadixDialog.Title className="font-display text-[15.5px] font-semibold tracking-[-0.01em] text-ink">
                 {title}
@@ -51,7 +51,7 @@ export function Modal({ open, onOpenChange, title, description, children, footer
             </RadixDialog.Close>
           </div>
 
-          <div className="min-h-0 flex-1 overflow-y-auto px-5 py-4">{children}</div>
+          {children != null && <div className="min-h-0 flex-1 overflow-y-auto px-5 py-4">{children}</div>}
 
           {footer ? (
             <div className="flex items-center justify-end gap-2 border-t border-line bg-surface px-5 py-3">

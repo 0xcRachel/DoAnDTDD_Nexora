@@ -53,8 +53,6 @@ export function ConfirmDialog({
           </Button>
         </>
       }
-    >
-      <span className="sr-only">Hộp thoại xác nhận</span>
-    </Modal>
+    />
   );
 }

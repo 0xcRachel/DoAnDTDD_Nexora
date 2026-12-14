@@ -14,7 +14,7 @@ class AuthFlowTest extends TestCase
     public function test_registration_creates_settings_and_signs_the_user_in(): void
     {
         $response = $this->postJson('/api/v1/auth/register', [
-            'username' => 'hoang.anh',
+            'username' => '  Hoang.Anh  ',
             'email' => 'hoang.anh@nexora.test',
             'display_name' => 'Hoàng Anh',
             'password' => 'mat-khau-2026',
@@ -35,7 +35,7 @@ class AuthFlowTest extends TestCase
         User::factory()->create(['username' => 'mai.anh']);
 
         $this->postJson('/api/v1/auth/register', [
-            'username' => 'mai.anh',
+            'username' => 'Mai.Anh',
             'email' => 'khac@nexora.test',
             'display_name' => 'Người Khác',
             'password' => 'mat-khau-2026',

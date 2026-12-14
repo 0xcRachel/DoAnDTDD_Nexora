@@ -2,6 +2,7 @@
 import { MemoryRouter } from "react-router-dom";
 import { describe, expect, it, vi } from "vitest";
 
+import { Providers } from "~/components/Providers";
 import { Rail } from "~/components/Rail";
 import type { Me } from "~/lib/types";
 
@@ -34,11 +35,15 @@ function rail() {
   return screen.getByRole("complementary", { name: "Điều hướng chính" });
 }
 
-function renderRail(path = "/app/contacts") {
+// The rail also hosts the theme menu, which reads the session context, so every
+// render has to sit inside <Providers>.
+function renderRail(user: Me = me, path = "/app/contacts") {
   return render(
-    <MemoryRouter initialEntries={[path]}>
-      <Rail me={me} features={features} unreadNotifications={2} onLogout={vi.fn()} />
-    </MemoryRouter>,
+    <Providers bootstrap={null}>
+      <MemoryRouter initialEntries={[path]}>
+        <Rail me={user} features={features} unreadNotifications={2} onLogout={vi.fn()} />
+      </MemoryRouter>
+    </Providers>,
   );
 }
 
@@ -73,9 +78,11 @@ describe("Rail", () => {
     unmount();
 
     render(
-      <MemoryRouter initialEntries={["/app/contacts"]}>
-        <Rail me={{ ...me, is_moderator: false } as Me} features={features} onLogout={vi.fn()} />
-      </MemoryRouter>,
+      <Providers bootstrap={null}>
+        <MemoryRouter initialEntries={["/app/contacts"]}>
+          <Rail me={{ ...me, is_moderator: false } as Me} features={features} onLogout={vi.fn()} />
+        </MemoryRouter>
+      </Providers>,
     );
     expect(screen.queryByRole("link", { name: "Kiểm duyệt" })).toBeNull();
   });

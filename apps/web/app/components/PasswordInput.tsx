@@ -27,7 +27,7 @@ export const PasswordInput = forwardRef<HTMLInputElement, Omit<InputProps, "type
         title={visible ? "Ẩn mật khẩu" : "Hiện mật khẩu"}
         className="absolute right-1 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded text-muted transition-colors hover:bg-elevated hover:text-ink"
       >
-        {visible ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+        {visible ? <EyeOff aria-hidden="true" className="h-4 w-4" /> : <Eye aria-hidden="true" className="h-4 w-4" />}
       </button>
     </div>
   );
